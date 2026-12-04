@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>長號體感把位演奏系統 (MIDI 歌曲闖關)</title>
+
+  <!-- 引入外部 CSS 樣式表 -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 1. 引入 @tonejs/midi 解析上傳的 .mid 檔案 -->
+  <script src="https://unpkg.com/@tonejs/midi"></script>
+
+  <!-- 2. 引入 MediaPipe Holistic (同時偵測身體骨架 + 手指握拳/張開) 與 Camera 工具 -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+
+  <!-- 3. 引入 WebAudioFont 與長號 SoundFont 音色 (GM 057 Trombone) -->
+  <script src="https://surikov.github.io/webaudiofont/npm/dist/WebAudioFontPlayer.js"></script>
+  <script src="https://surikov.github.io/webaudiofontdata/sound/0570_GeneralUserGS_sf2_file.js"></script>
+</head>
+<body>
+
+  <h2>長號體感把位演奏系統（對準目標把位 ＋ ✊ 握拳發聲）</h2>
+
+  <!-- 第一排：音源與手勢設定 (三個按鈕都要包在這裡面) -->
+  <div class="toolbar">
+    <button id="soundToggleBtn" class="btn-sound">🔇 1. 點擊啟用長號音源 (必點)</button>
+  
+   <label class="btn-midi">
+    <!-- 🌟 重點在這裡：加上 span 與 id，讓 JS 找得到這串字 -->
+    <span id="midiText">🎵 2. 載入 MIDI 曲目</span>
+    <input type="file" id="midiFileInput" accept=".mid,.midi" style="display: none;">
+</label>
+    
+    <button id="modeToggleBtn" class="btn-midi" style="background: #f4a261;">
+        🔄 3. 切換：闖關模式
+    </button>
+  </div>
+
+  <button id="langToggleBtn" class="btn-lang">🌐 EN / 中文</button>
+  
+  <!-- 攝影機與把位線畫布 -->
+  <div class="stage-wrap">
+    <video id="inputVideo" playsinline></video>
+    <canvas id="outputCanvas" width="1280" height="720"></canvas>
+  </div>
+
+  <!-- ★ 修正了順序：先載入模組，最後才載入主程式 ★ -->
+  <script src="freeMode.js"></script>
+  <script src="songMode.js"></script> 
+  <script src="main.js"></script>
+</body>
+</html>
